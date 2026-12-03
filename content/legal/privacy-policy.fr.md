@@ -1,6 +1,6 @@
 # Politique de confidentialité
 
-**Date d'entrée en vigueur :** 1er octobre 2026 · **Dernière mise à jour :** 16 novembre 2026
+**Date d'entrée en vigueur :** 1er octobre 2026 · **Dernière mise à jour :** 2 décembre 2026
 
 *Cette version française est une traduction de la [version anglaise](/privacy). En
 cas de divergence entre les deux, la version anglaise prévaut, dans la mesure
@@ -93,16 +93,19 @@ du système et non d'une promesse sur nos intentions.
 | Lieux enregistrés (domicile, travail, autres) | Seulement ceux que vous choisissez d'enregistrer, pour réserver plus vite |
 | Marque de la carte, quatre derniers chiffres, expiration, nom du titulaire | Pour que vous puissiez reconnaître et choisir une carte enregistrée. **Pas le numéro de carte** |
 | Évaluations en étoiles et avis écrits que vous soumettez | Montrés à l'entreprise de taxi ; les chauffeurs voient leur note, mais **pas** vos commentaires |
-| Messages échangés avec votre chauffeur pendant la course | Coordination du départ |
+| Messages échangés avec votre chauffeur pendant la course | Coordination du départ. Les mots offensants sont masqués automatiquement avant l'enregistrement du message, de sorte que le mot d'origine n'est pas conservé |
 | Jeton de notification poussée et préférences de notification | Pour envoyer les mises à jour de course à votre appareil |
-| Signalements que vous déposez au sujet d'un chauffeur | Enquêtes de l'entreprise de taxi en matière de sécurité et de conduite |
+| Signalements que vous déposez au sujet d'un chauffeur depuis le volet de la course ou l'historique des courses | Enquêtes de l'entreprise de taxi en matière de sécurité et de conduite |
+| Signalements et blocages faits depuis le clavardage de la course, par vous ou à votre sujet | Examinés par Vellon dans les 24 heures. Voir [Signalements et blocages dans le clavardage de la course](#signalements-et-blocages-dans-le-clavardage-de-la-course) |
 | L'entreprise de taxi auprès de laquelle vous avez un compte | L'entreprise dont vous avez installé l'application, ou celle que vous avez choisie ou dont vous avez ouvert le lien dans l'application Vellon — et non un suivi de notre part |
 
-**Votre position approximative** est utilisée une seule fois, à l'ouverture de la
-carte, pour la centrer et proposer des points de départ à proximité.
+**Votre position** n'est utilisée que lorsque l'application est ouverte : pour
+afficher les entreprises de taxi qui desservent votre secteur au moment de choisir
+la vôtre, pour centrer la carte et pour suggérer votre point de départ. Elle n'est
+pas conservée, sauf comme adresse de départ d'une course que vous réservez.
 L'application passager ne suit **pas** votre position en continu et ne recueille
-aucune position en arrière-plan. Vous pouvez refuser l'autorisation et saisir une
-adresse à la place.
+aucune position en arrière-plan. Vous pouvez refuser l'autorisation, chercher une
+entreprise par son nom et saisir une adresse à la place.
 
 **Rabais étudiants (seulement si vous les utilisez).** La vérification d'un rabais
 étudiant recueille une **deuxième adresse courriel, celle de votre
@@ -202,6 +205,7 @@ Pour cesser d'être suivi, il suffit de vous mettre hors ligne.
 | Jeton de notification poussée | Les offres de course sont envoyées à votre appareil |
 | Évaluations en étoiles et avis de passagers à votre sujet | Vous voyez votre note moyenne. Les commentaires écrits sont transmis à l'entreprise de taxi, pas à vous |
 | Signalements de passagers à votre sujet | Enquêtes de l'entreprise de taxi en matière de sécurité et de conduite |
+| Signalements et blocages faits depuis le clavardage de la course, par vous ou à votre sujet | Examinés par Vellon dans les 24 heures. Voir [Signalements et blocages dans le clavardage de la course](#signalements-et-blocages-dans-le-clavardage-de-la-course) |
 | Messages entre vous et la centrale, et avis que votre entreprise diffuse aux chauffeurs | Communications courantes d'exploitation. **Le clavardage avec la centrale n'est pas privé à l'égard de votre employeur** — il s'agit d'un registre des échanges de l'entreprise avec vous |
 
 **Les chauffeurs ne peuvent pas être effacés complètement, et c'est voulu.** Les
@@ -214,6 +218,35 @@ est fermée et votre numéro de téléphone est libéré pour que vous puissiez 
 inscrire de nouveau plus tard — par exemple auprès d'une autre entreprise de
 taxi. Les courses elles-mêmes demeurent dans les registres de votre ancienne
 entreprise. Voir [Fermer votre compte](#fermer-votre-compte).
+
+---
+
+## Signalements et blocages dans le clavardage de la course
+
+Cette section s'applique autant aux passagers qu'aux chauffeurs. L'un comme
+l'autre peut signaler ou bloquer l'autre depuis le clavardage de la course.
+
+- **Ce qu'un signalement enregistre :** qui l'a déposé et qui il vise, les deux
+  noms tels qu'ils étaient à ce moment, la course, le motif choisi, le commentaire
+  que vous ajoutez, le cas échéant, et une copie des messages les plus récents de
+  l'autre personne pendant cette course (jusqu'à 20), conservée comme preuve.
+- **Un blocage** masque les messages de l'autre personne et empêche chacun de
+  vous d'écrire à l'autre ou de l'appeler, pendant cette course et pendant toute
+  course ultérieure que vous partagez. Bloquer quelqu'un dépose aussi un
+  signalement, pour qu'il soit examiné.
+- **Qui le voit :** Vellon en est avisée par courriel dès qu'un signalement ou un
+  blocage est fait, et l'examine dans les 24 heures. Le personnel de la centrale
+  de l'entreprise de taxi peut aussi voir les signalements faits sur les courses
+  de son entreprise. La personne signalée n'apprend pas qui l'a signalée, et une
+  personne bloquée n'est pas avisée qu'elle l'a été.
+- **Ce que nous en faisons :** nous déterminons si les conditions ont été
+  enfreintes et nous agissons, ce qui peut aller jusqu'au retrait du contenu et à
+  la suspension ou la suppression d'un compte. Voir les
+  [Conditions d'utilisation](/fr/terms).
+- **Combien de temps nous le conservons :** un signalement est conservé comme
+  registre de sécurité, même si l'une des deux personnes supprime ensuite son
+  compte (voir [Conservation](#combien-de-temps-nous-conservons-les-renseignements)).
+  Un blocage reste en place tant que les deux comptes existent.
 
 ---
 
@@ -303,12 +336,12 @@ plus tôt si vous le demandez.
 | Registres de courses, reçus et tarifs | **Au moins 6 ans.** Ce sont les registres financiers de l'entreprise de taxi, et les lois fiscales canadiennes obligent une entreprise à conserver ses livres et registres pendant cette durée. Nous les détenons pour le compte de l'entreprise |
 | Historique des positions des chauffeurs — la trace des déplacements d'un véhicule pendant un quart | **12 mois.** C'est le registre de flotte de l'entreprise de taxi. La contestation d'un tarif, la plainte d'un passager, une rétrofacturation ou une réclamation d'assurance ou en justice visant une course précise peut survenir des mois après les faits, et il s'agit du seul registre de l'endroit où se trouvait réellement le véhicule. Il est conservé que le véhicule ait transporté ou non un passager à ce moment-là, parce qu'une question sur les déplacements d'un chauffeur ne se limite pas aux minutes pendant lesquelles il effectuait une course |
 | Votre position actuelle | Remplacée en continu ; seule la dernière position est conservée comme « l'endroit où vous êtes maintenant » |
-| Messages échangés pendant une course | Conservés avec le registre de la course |
+| Messages échangés pendant une course | Conservés avec le registre de la course. Les messages copiés dans un signalement sont conservés avec celui-ci |
 | Registres des appels et des textos masqués — le fait qu'un appel ou un texto a eu lieu, et la durée d'ouverture de la ligne | Conservés avec le registre de la course. **Les deux vrais numéros de téléphone sont supprimés dès la fermeture de la ligne masquée**, de sorte que ce qui reste n'indique pas à quels numéros les parties pouvaient être jointes |
 | Inscriptions commencées et jamais terminées | Supprimées automatiquement après 7 jours |
 | Compte et profil de passager | Jusqu'à ce que vous le supprimiez |
 | Compte et profil de chauffeur | Jusqu'à ce que vous le supprimiez ; il est ensuite anonymisé comme il est décrit ci-dessus |
-| Signalements de sécurité au sujet d'un chauffeur | Conservés même si la personne qui les a déposés supprime son compte, avec les noms tels qu'ils étaient au moment du dépôt. Le signalement d'une conduite dangereuse ne doit pas disparaître parce que quelqu'un a fermé une application |
+| Signalements de sécurité, y compris les signalements et blocages faits depuis le clavardage de la course | Conservés même si la personne qui les a déposés supprime son compte, avec les noms tels qu'ils étaient au moment du dépôt. Le signalement d'une conduite dangereuse ne doit pas disparaître parce que quelqu'un a fermé une application |
 
 ---
 

@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Effective date:** 1 October 2026 · **Last updated:** 16 November 2026
+**Effective date:** 1 October 2026 · **Last updated:** 2 December 2026
 
 Vellon ("Vellon", "we", "us") makes **Vellon Dispatch** — taxi dispatch software
 that we license to taxi companies. We are a software vendor. We do not operate
@@ -81,15 +81,18 @@ rather than a promise about our intentions.
 | Saved places (home, work, other) | Only what you choose to save, so you can rebook quickly |
 | Card brand, last four digits, expiry, cardholder name | So you can recognise and choose a saved card. **Not the card number** |
 | Star ratings and written reviews you submit | Shown to the taxi company; drivers see their score but **not** your comments |
-| In-ride chat messages between you and your driver | Coordinating pickup |
+| In-ride chat messages between you and your driver | Coordinating pickup. Offensive words are masked automatically before a message is stored, so the original word is not kept |
 | Push notification token and notification preferences | To send ride updates to your device |
-| Reports you file about a driver | Safety and conduct investigations by the taxi company |
+| Reports you file about a driver from the ride panel or ride history | Safety and conduct investigations by the taxi company |
+| Reports and blocks from the ride chat, by you or about you | Reviewed by Vellon within 24 hours. See [Reports and blocks in the ride chat](#reports-and-blocks-in-the-ride-chat) |
 | Which taxi company your account is with | The company whose app you installed, or the one you chose or whose link you opened in the Vellon app — not by us tracking you |
 
-**Your approximate location** is used once, when you open the map, to centre it
-and offer nearby pickup points. The passenger app does **not** track your
-location continuously and does not collect location in the background. You can
-decline the permission and type an address instead.
+**Your location** is used only while the app is open: to show the taxi
+companies that serve your area when you choose one, to centre the map, and to
+suggest your pickup point. It is not stored, except as the pickup address of a
+ride you book. The passenger app does **not** track your location continuously
+and does not collect location in the background. You can decline the permission,
+search for a company by name, and type an address instead.
 
 **Student discounts (only if you use them).** Verifying a student discount
 collects a **second, institutional email address** and which institution it
@@ -178,6 +181,7 @@ tracked.
 | Push notification token | Ride offers are pushed to your device |
 | Star ratings and passenger reviews about you | You see your average score. Written comments go to the taxi company, not to you |
 | Passenger reports about you | Safety and conduct investigations by the taxi company |
+| Reports and blocks from the ride chat, by you or about you | Reviewed by Vellon within 24 hours. See [Reports and blocks in the ride chat](#reports-and-blocks-in-the-ride-chat) |
 | Messages between you and dispatch, and notices your company broadcasts to drivers | Day-to-day operational communication. **Dispatch chat is not private from your employer** — it is a record of the company's own conversations with you |
 
 **Drivers cannot be fully erased, and this is deliberate.** Completed trips are
@@ -188,6 +192,31 @@ vehicle details and device are removed, your login is closed, and your phone
 number is released so you can register again later — for example with a different
 taxi company. The trips themselves remain in your former company's records.
 See [Closing your account](#closing-your-account).
+
+---
+
+## Reports and blocks in the ride chat
+
+This applies to passengers and drivers alike. Either of you can report the other,
+or block them, from the ride chat.
+
+- **What a report records:** who filed it and who it is about, both names as they
+  were at that moment, the ride, the reason you chose, any comment you add, and a
+  copy of the other person's most recent messages on that ride (up to 20), kept
+  as evidence.
+- **A block** hides the other person's messages from you and stops either of you
+  messaging or calling the other, on that ride and on any later ride you share.
+  Blocking someone also files a report, so that it is reviewed.
+- **Who sees it:** Vellon is notified by email as soon as a report or block is
+  made, and reviews it within 24 hours. The taxi company's dispatch staff can also
+  see reports made on their company's rides. The person reported is not told who
+  reported them, and a blocked person is not told they were blocked.
+- **What we do with it:** decide whether the terms were broken and act on it,
+  which can include removing content and suspending or removing an account. See
+  the [Terms of Service](/terms).
+- **How long we keep it:** a report is kept as a safety record, even if either
+  person later deletes their account (see [Retention](#how-long-we-keep-things)).
+  A block stays in place for as long as both accounts exist.
 
 ---
 
@@ -266,12 +295,12 @@ of our last contact, or sooner if you ask.
 | Trip records, receipts and fares | **At least 6 years.** These are the taxi company's financial records, and Canadian tax law requires a business to keep its books and records for that long. We hold them on the company's behalf |
 | Driver location history — the trail of where a vehicle went while on shift | **12 months.** This is the taxi company's fleet record. A fare dispute, a passenger complaint, a card chargeback, or an insurance or legal claim about a specific trip can arrive months after it happened, and this is the only record of where the vehicle actually was. It is kept whether or not the vehicle was carrying a passenger at the time, because a question about a driver's whereabouts is not limited to the minutes they were on a fare |
 | Your current location | Overwritten continuously; only the latest position is kept as "where you are now" |
-| In-ride chat messages | Kept with the trip record |
+| In-ride chat messages | Kept with the trip record. Messages copied into a report are kept with the report |
 | Masked call and text records — that a call or text happened, and how long the line was open | Kept with the trip record. **The two real phone numbers are discarded as soon as the masked line closes**, so what remains does not say who the parties were reachable at |
 | Registrations started and never completed | Deleted automatically after 7 days |
 | Passenger account and profile | Until you delete it |
 | Driver account and profile | Until you delete it, then anonymised as described above |
-| Safety reports about a driver | Kept even if the person who filed them deletes their account, with the names recorded as they were when filed. A report of unsafe conduct must not disappear because someone closed an app |
+| Safety reports, including reports and blocks from the ride chat | Kept even if the person who filed them deletes their account, with the names recorded as they were when filed. A report of unsafe conduct must not disappear because someone closed an app |
 
 ---
 
