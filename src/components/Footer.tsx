@@ -75,19 +75,19 @@ export function Footer() {
             {/* App-store review looks for a privacy policy reachable from the
                 site, not only from a form field, so it lives in the legal line
                 on every page rather than in the Company column. */}
-            <Link
-              href="/privacy"
+            <a
+              href="https://dispatch.vellon.ca/privacy"
               className="link-draw transition-colors hover:text-fg"
             >
               Privacy
-            </Link>
+            </a>
             <span aria-hidden className="h-3 w-px bg-rule" />
-            <Link
-              href="/terms"
+            <a
+              href="https://dispatch.vellon.ca/terms"
               className="link-draw transition-colors hover:text-fg"
             >
               Terms
-            </Link>
+            </a>
             <span aria-hidden className="h-3 w-px bg-rule" />
             <a
               href="mailto:hello@vellon.ca"
