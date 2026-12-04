@@ -1,6 +1,6 @@
 # Politique de confidentialité
 
-**Date d'entrée en vigueur :** 1er octobre 2026 · **Dernière mise à jour :** 2 décembre 2026
+**Date d'entrée en vigueur :** 1er octobre 2026 · **Dernière mise à jour :** 4 décembre 2026
 
 *Cette version française est une traduction de la [version anglaise](/privacy). En
 cas de divergence entre les deux, la version anglaise prévaut, dans la mesure
@@ -40,9 +40,10 @@ travail et des positions des chauffeurs, c'est l'entreprise de taxi qui exerce
 le contrôle, et Vellon détient et traite ces renseignements **pour son compte et
 selon ses instructions**.
 
-**Vellon** est responsable des comptes et des identifiants — votre connexion, le
-jeton de notification de votre appareil et la sécurité de la plateforme
-elle-même — ainsi que des sites Web de Vellon.
+**Vellon** est responsable des comptes et des identifiants — votre compte Vellon
+et votre connexion, le profil que vous utilisez auprès de chaque entreprise de
+taxi, les cartes que vous enregistrez, le jeton de notification de votre appareil
+et la sécurité de la plateforme elle-même — ainsi que des sites Web de Vellon.
 
 En pratique : si vous voulez faire corriger le registre d'une course, c'est
 l'entreprise de taxi qui décide ; si vous voulez fermer votre compte, la
@@ -97,7 +98,7 @@ du système et non d'une promesse sur nos intentions.
 | Jeton de notification poussée et préférences de notification | Pour envoyer les mises à jour de course à votre appareil |
 | Signalements que vous déposez au sujet d'un chauffeur depuis le volet de la course ou l'historique des courses | Enquêtes de l'entreprise de taxi en matière de sécurité et de conduite |
 | Signalements et blocages faits depuis le clavardage de la course, par vous ou à votre sujet | Examinés par Vellon dans les 24 heures. Voir [Signalements et blocages dans le clavardage de la course](#signalements-et-blocages-dans-le-clavardage-de-la-course) |
-| L'entreprise de taxi auprès de laquelle vous avez un compte | L'entreprise dont vous avez installé l'application, ou celle que vous avez choisie ou dont vous avez ouvert le lien dans l'application Vellon — et non un suivi de notre part |
+| Les entreprises de taxi que vous utilisez | Celles que vous avez choisies, ou dont vous avez ouvert le lien, dans l'application Vellon — et non un suivi de notre part. Chacune n'est ajoutée que lorsque vous l'ouvrez et donnez votre accord |
 
 **Votre position** n'est utilisée que lorsque l'application est ouverte : pour
 afficher les entreprises de taxi qui desservent votre secteur au moment de choisir
@@ -126,22 +127,38 @@ votre statut d'inscription, ni vos notes.
   avec cette entreprise, y compris les adresses, le tarif, votre nom et votre
   numéro — les mêmes renseignements qu'un répartiteur aurait notés dans un
   registre.
+- **Vous enregistrez une carte une seule fois, auprès de Vellon.** Lorsque vous
+  enregistrez une carte, Stripe la conserve sur le compte Stripe de Vellon, dans
+  une fiche client contenant votre nom et, si vous l'avez fournie, votre adresse
+  courriel. C'est ce qui vous permet d'utiliser la même carte auprès de chaque
+  entreprise de taxi avec laquelle vous voyagez dans l'application.
 - **Les paiements par carte sont effectués sur le compte Stripe de l'entreprise
-  de taxi elle-même.** Si vous enregistrez une carte, Stripe la conserve pour
-  cette entreprise, avec votre nom et votre numéro de cellulaire, et l'entreprise
-  peut voir vos paiements dans ses registres Stripe : montant, date, marque de la
-  carte, quatre derniers chiffres et nom du titulaire. L'entreprise n'obtient pas
-  non plus votre numéro de carte.
+  de taxi elle-même.** La première fois qu'une entreprise a besoin de votre carte,
+  Stripe en crée une copie sur le compte Stripe de cette entreprise, dans une
+  fiche client contenant votre nom et vos coordonnées, et c'est l'entreprise qui
+  vous facture. L'entreprise peut voir vos paiements dans ses registres Stripe :
+  montant, date, marque de la carte, quatre derniers chiffres et nom du titulaire.
+  Ni Vellon ni l'entreprise n'obtiennent votre numéro de carte. Retirer une carte
+  dans l'application la retire du compte de Vellon et de toutes les copies des
+  entreprises.
 - **Si vous payez avec Apple Pay**, le paiement est établi entre Apple et Stripe,
   et la politique de confidentialité d'Apple encadre ce qu'Apple traite. Nous ne
   recevons que la marque de la carte, ses quatre derniers chiffres et le fait
   qu'Apple Pay a été utilisé, afin que votre reçu indique comment vous avez payé.
-- **Les autres entreprises de taxi n'obtiennent rien.** Les entreprises qui
-  utilisent Vellon Dispatch sont séparées au niveau même de la base de données et
-  ne peuvent pas voir les passagers ni les courses les unes des autres. Votre
-  compte n'existe qu'auprès d'une seule entreprise. Si vous utilisez
-  l'application avec une deuxième entreprise, vous y avez un compte distinct, et
-  les deux ne partagent rien.
+- **Un seul compte Vellon, plusieurs entreprises de taxi.** Vous vous connectez
+  une seule fois et pouvez voyager avec toute entreprise de taxi qui utilise
+  Vellon Dispatch. Une entreprise que vous n'avez jamais utilisée n'obtient rien
+  tant que vous ne l'ouvrez pas dans l'application et ne donnez pas votre accord;
+  l'application vous montre alors ce qu'elle recevra : votre nom, votre numéro de
+  cellulaire et votre adresse courriel si vous l'avez fournie. Votre nom, votre
+  courriel, votre langue et vos réglages de notification sont les mêmes auprès de
+  chaque entreprise que vous utilisez : une modification faite auprès de l'une
+  s'applique à toutes.
+- **Les entreprises ne voient pas les courses les unes des autres.** Les
+  entreprises qui utilisent Vellon Dispatch sont séparées au niveau même de la
+  base de données. Chacune ne voit que les courses que vous faites avec elle,
+  jamais celles que vous faites avec une autre entreprise, ni les autres
+  entreprises que vous utilisez.
 - **Vellon** peut voir les registres de courses et de tarifs, parce que nos frais
   correspondent à un pourcentage des tarifs et parce que nous exploitons le
   système et en assurons le soutien.
@@ -292,7 +309,7 @@ reçoit que ce dont il a besoin pour faire son travail.
 | Fournisseur | Ce dont il s'occupe | Où |
 |---|---|---|
 | **Supabase** (base de données, comptes, stockage de fichiers) | Tout ce qui est décrit ci-dessus | **États-Unis** (`us-east-1`) |
-| **Stripe** | Paiements par carte, sur le compte Stripe de l'entreprise de taxi | États-Unis, avec traitement à l'échelle mondiale |
+| **Stripe** | Cartes enregistrées, sur le compte Stripe de Vellon; paiements par carte, sur le compte Stripe de l'entreprise de taxi | États-Unis, avec traitement à l'échelle mondiale |
 | **Twilio** | Codes par texto et rappels de course ; appels et textos masqués entre passagers et chauffeurs | États-Unis |
 | **Resend** | Reçus et codes de connexion par courriel, et messages envoyés au moyen des formulaires de nos sites | États-Unis |
 | **Google Maps Platform** | Recherche d'adresses, calcul de distances et d'itinéraires | Mondial |
@@ -378,13 +395,23 @@ avez demandé.
 
 Vous pouvez supprimer votre compte vous-même, dans l'application.
 
-- **Passagers :** Profil → Supprimer le compte. Votre profil, vos cartes
-  enregistrées et vos lieux enregistrés sont supprimés, la fiche client que Stripe
-  détient pour cette entreprise est supprimée, et vos courses et vos avis sont
-  détachés de vous, de sorte que les registres financiers de l'entreprise de taxi
-  restent complets sans vous nommer. Vous ne pouvez pas supprimer votre compte en
-  cours de course — terminez ou annulez d'abord la course, car une retenue active
-  sur une carte ne doit pas se retrouver rattachée à personne.
+- **Passagers, quitter une entreprise :** Compte → Quitter (nom de l'entreprise).
+  L'entreprise est retirée de votre liste et cesse de vous envoyer des
+  notifications. Rien n'est supprimé : vos courses avec elle et vos cartes
+  enregistrées sont conservées, et vous pouvez revenir en ouvrant de nouveau
+  l'entreprise. Vous ne pouvez pas la quitter pendant une course ni si vous avez
+  une course réservée avec elle.
+- **Passagers, supprimer votre compte Vellon :** Compte → Supprimer le compte
+  Vellon. Votre compte auprès de chaque entreprise de taxi que vous utilisez est
+  supprimé, avec votre profil, vos cartes enregistrées et vos lieux enregistrés.
+  Les fiches client que Stripe détient pour vous, sur le compte de Vellon et sur
+  celui de chaque entreprise, sont supprimées. Vos courses et vos avis sont
+  détachés de vous, de sorte que les registres financiers de chaque entreprise de
+  taxi restent complets sans vous nommer. Vous ne pouvez pas supprimer votre
+  compte pendant une course ni si vous avez des courses réservées : terminez-les
+  ou annulez-les d'abord, car une retenue active sur une carte ne doit pas se
+  retrouver rattachée à personne. Si vous conduisez aussi pour une entreprise,
+  supprimez d'abord ce compte dans l'application chauffeur.
 - **Chauffeurs :** Profil → Supprimer le compte. Votre compte est anonymisé et
   fermé comme il est décrit dans la section [Chauffeurs](#chauffeurs), et votre
   numéro de téléphone est libéré pour que vous puissiez vous inscrire de nouveau
