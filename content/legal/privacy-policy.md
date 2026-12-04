@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Effective date:** 1 October 2026 · **Last updated:** 2 December 2026
+**Effective date:** 1 October 2026 · **Last updated:** 4 December 2026
 
 Vellon ("Vellon", "we", "us") makes **Vellon Dispatch** — taxi dispatch software
 that we license to taxi companies. We are a software vendor. We do not operate
@@ -33,9 +33,10 @@ decisions, and driver shift and location history, the taxi company is the
 organisation in control, and Vellon holds and processes that information **on its
 behalf and under its instructions**.
 
-**Vellon** is responsible for the account and credential layer — your login, your
-device's notification token, and the security of the platform itself — and for the
-Vellon websites.
+**Vellon** is responsible for the account and credential layer — your Vellon
+account and login, the profile you use with every taxi company, the cards you save,
+your device's notification token, and the security of the platform itself — and for
+the Vellon websites.
 
 In practice: if you want a trip record corrected, the taxi company decides; if
 you want your account closed, that is built into the app and we handle it. Either
@@ -85,7 +86,7 @@ rather than a promise about our intentions.
 | Push notification token and notification preferences | To send ride updates to your device |
 | Reports you file about a driver from the ride panel or ride history | Safety and conduct investigations by the taxi company |
 | Reports and blocks from the ride chat, by you or about you | Reviewed by Vellon within 24 hours. See [Reports and blocks in the ride chat](#reports-and-blocks-in-the-ride-chat) |
-| Which taxi company your account is with | The company whose app you installed, or the one you chose or whose link you opened in the Vellon app — not by us tracking you |
+| Which taxi companies you use | The companies you chose, or whose link you opened, in the Vellon app — not by us tracking you. Each one is added only when you open it and agree |
 
 **Your location** is used only while the app is open: to show the taxi
 companies that serve your area when you choose one, to centre the map, and to
@@ -110,19 +111,31 @@ record, enrolment status, or grades.
 - **The taxi company's dispatch staff** can see your rides with that company,
   including addresses, fare, your name and your contact number — the same
   information a dispatcher would have written in a logbook.
-- **Card payments are made on the taxi company's own Stripe account.** If you
-  save a card, Stripe holds it for that company, together with your name and
-  mobile number, and the company can see your payments in its Stripe records:
-  amount, date, card brand, last four digits and cardholder name. The company
-  does not get your card number either.
+- **You save a card once, with Vellon.** When you save a card, Stripe stores it on
+  Vellon's own Stripe account, under a customer record with your name and, if you
+  gave one, your email address. That is what lets you use the same card with every
+  taxi company you ride with in the app.
+- **Card payments are made on the taxi company's own Stripe account.** The first
+  time a company needs your card, Stripe makes a copy of it on that company's
+  Stripe account, under a customer record there with your name and contact
+  details, and you are charged by the company. The company can see your payments
+  in its Stripe records: amount, date, card brand, last four digits and cardholder
+  name. Neither Vellon nor the company gets your card number. Removing a card in
+  the app removes it from Vellon's account and every company's copy.
 - **If you pay with Apple Pay**, the payment is set up between Apple and Stripe,
   and Apple's own privacy policy covers what Apple processes. We receive only the
   card brand, the last four digits and the fact that Apple Pay was used, so your
   receipt can show how you paid.
-- **Other taxi companies get nothing.** Companies using Vellon Dispatch are
-  separated at the database level and cannot see each other's passengers or
-  rides. Your account exists with one company only. If you use the app with a
-  second company, you have a separate account there, and the two share nothing.
+- **One Vellon account, many taxi companies.** You sign in once and can ride with
+  any taxi company that uses Vellon Dispatch. A company you have not used before
+  gets nothing until you open it in the app and agree; the app then shows you what
+  it will receive: your name, your mobile number, and your email address if you
+  gave one. Your name, email, language and notification settings are kept the same
+  at every company you use, so a change you make at one applies to all of them.
+- **Companies cannot see each other's rides.** Companies using Vellon Dispatch are
+  separated at the database level. Each company sees only the rides you take with
+  it, never the rides you take with another company, nor which other companies
+  you use.
 - **Vellon** can see ride and fare records, because our fee is a percentage of
   fares and because we operate and support the system.
 
@@ -256,7 +269,7 @@ to do its job.
 | Provider | What it handles | Where |
 |---|---|---|
 | **Supabase** (database, accounts, file storage) | Everything described above | **United States** (`us-east-1`) |
-| **Stripe** | Card payments, on the taxi company's own Stripe account | United States, with global processing |
+| **Stripe** | Saved cards, on Vellon's Stripe account; card payments, on the taxi company's own Stripe account | United States, with global processing |
 | **Twilio** | SMS codes and ride reminders; masked passenger–driver calls and texts | United States |
 | **Resend** | Emailed receipts, sign-in codes, and messages sent through our website forms | United States |
 | **Google Maps Platform** | Address search, distance and route calculation | Global |
@@ -331,11 +344,20 @@ receive are about a specific ride, or a code you asked for.
 
 You can delete your account yourself, in the app.
 
-- **Passengers:** Profile → Delete account. Your profile, saved cards and saved
-  places are deleted, the customer record Stripe holds for that company is deleted, and your
-  rides and reviews are detached from you so the taxi company's financial records
-  stay complete without naming you. You cannot delete mid-ride — finish or cancel
-  the ride first, because a live card hold must not be left attached to nobody.
+- **Passengers, leaving one company:** Account → Leave (the company's name). The
+  company comes off your list and stops sending you notifications. Nothing is
+  deleted: your rides with it and your saved cards stay, and you can come back by
+  opening the company again. You cannot leave during a ride or while you have a
+  ride booked with that company.
+- **Passengers, deleting your Vellon account:** Account → Delete Vellon account.
+  Your account at every taxi company you use is deleted, together with your
+  profile, saved cards and saved places. The customer records Stripe holds for
+  you, on Vellon's account and on each company's account, are deleted. Your rides
+  and reviews are detached from you, so each taxi company's financial records stay
+  complete without naming you. You cannot delete during a ride or while you have
+  rides booked: finish or cancel them first, because a live card hold must not be
+  left attached to nobody. If you also drive for a company, delete that account
+  from the driver app first.
 - **Drivers:** Profile → Delete account. Your account is anonymised and closed as
   described in the [Drivers](#drivers) section, and your phone number is released
   so you can sign up again later. If you are carrying a passenger, the request is
