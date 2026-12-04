@@ -15,6 +15,19 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        // The privacy policy and terms moved to the Vellon Dispatch site
+        // (vellon-dispatch-web) after the app review, 2026-12-04. Old links,
+        // store listings and installed app builds keep working.
+        source: "/:doc(privacy|terms)",
+        destination: "https://dispatch.vellon.ca/:doc",
+        permanent: true,
+      },
+      {
+        source: "/fr/:doc(privacy|terms)",
+        destination: "https://dispatch.vellon.ca/fr/:doc",
+        permanent: true,
+      },
+      {
         // The product page moved to its own site (vellon-dispatch-web).
         source: "/dispatch/:path*",
         destination: "https://dispatch.vellon.ca/:path*",
