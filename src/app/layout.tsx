@@ -1,21 +1,16 @@
 import type { Metadata } from "next";
-import { Archivo, IBM_Plex_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { linkedInUrl } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/next";
 
-const archivo = Archivo({
-  variable: "--font-archivo",
+/* Inter, the same face as dispatch.vellon.ca. Headings are Inter with
+   tightened tracking (Inter Tight failed to build on Vercel for that site). */
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -27,9 +22,11 @@ export const metadata: Metadata = {
   /* Kept under ~155 characters: past that, search results truncate it
      mid-sentence and the last clause is never read. */
   description:
-    "Vellon builds AI-native software for people, organisations and institutions — turning complex work into systems that are simpler and more capable.",
+    "Vellon builds AI-native software for people, organisations and institutions. Its first product, Vellon Dispatch, is taxi dispatch software for fleets.",
   keywords: [
     "Vellon",
+    "Vellon Dispatch",
+    "taxi dispatch software",
     "AI-native software",
     "applied AI",
     "operational software",
@@ -42,7 +39,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Vellon — intelligent software for how the world works",
     description:
-      "AI-native software for people, organisations and institutions.",
+      "AI-native software for people, organisations and institutions. Makers of Vellon Dispatch.",
     url: "https://vellon.ca",
     siteName: "Vellon",
     locale: "en_CA",
@@ -64,7 +61,28 @@ const structuredData = {
       url: "https://vellon.ca",
       logo: "https://vellon.ca/apple-icon",
       email: "support@vellon.ca",
+      description:
+        "Vellon builds AI-native operational software. Its first product is Vellon Dispatch, taxi dispatch software for fleets.",
+      foundingDate: "2026",
+      address: {
+        "@type": "PostalAddress",
+        addressRegion: "NS",
+        addressCountry: "CA",
+      },
       sameAs: [linkedInUrl],
+    },
+    /* The product, under the same @id dispatch.vellon.ca's structured data
+       gives it, so both sites describe one product made by one company. */
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://dispatch.vellon.ca/#software",
+      name: "Vellon Dispatch",
+      url: "https://dispatch.vellon.ca",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web, iOS, Android",
+      description:
+        "Taxi dispatch software: a live dispatch board, a passenger booking app and a driver app in one system.",
+      publisher: { "@id": "https://vellon.ca/#organization" },
     },
     {
       "@type": "WebSite",
@@ -84,7 +102,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${plexMono.variable} h-full antialiased`}
+      className={`${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-bg text-fg">
         <script

@@ -66,7 +66,7 @@ export function VerticalHero({ vertical }: { vertical: Vertical }) {
 
   return (
     <section className="relative overflow-hidden pt-36 pb-14 md:pt-48 md:pb-20">
-      <div className="mx-auto max-w-[86rem] px-6 md:px-10">
+      <div className="mx-auto max-w-[77.5rem] px-5 sm:px-8">
         <div className="grid grid-cols-12 gap-x-6 gap-y-6">
           {/* The index numeral is used as a graphic element, not decoration.
               Tabular figures mean the roll can't shift the layout. */}
@@ -82,7 +82,7 @@ export function VerticalHero({ vertical }: { vertical: Vertical }) {
             {/* The sector's name is typed in. The headline underneath keeps
                 its plain lift — two competing entrances on one hero reads as
                 noise, and this is the line that names the page. */}
-            <p className="label !text-brass">
+            <p className="label !text-accent">
               <Typewriter text={`For ${vertical.name}`} delay={0.18} />
             </p>
             <motion.h1

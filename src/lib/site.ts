@@ -153,25 +153,6 @@ export const values = [
   },
 ];
 
-export const ambitions = [
-  {
-    index: "01",
-    text: "Become the most trusted operational software company in Canada, then well beyond it.",
-  },
-  {
-    index: "02",
-    text: "Earn the confidence of the institutions that cannot afford for software to fail.",
-  },
-  {
-    index: "03",
-    text: "Build products so useful to daily operations that going back is unthinkable.",
-  },
-  {
-    index: "04",
-    text: "Grow into a company that outlasts the technologies it was founded on.",
-  },
-];
-
 /* Keep every row here to something that can be stood behind — this rail
    renders on the homepage hero, the about page and the share card. */
 export const facts = [
@@ -180,14 +161,59 @@ export const facts = [
   { term: "Enquiries", detail: "hello@vellon.ca" },
 ];
 
+/* Vellon's products. Products are their own axis, not a fifth practice area.
+   Each has its own site; this list feeds the homepage, the nav, the footer and
+   the structured data. Built as a list so product #2 is one more entry.
+   "Vellon Dispatch" is the name people search, so it is spelled out in full
+   wherever it appears. */
+export type Product = {
+  name: string;
+  url: string;
+  line: string;
+  summary: string;
+  parts: { who: string; name: string; body: string; href: string }[];
+};
+
+export const products: Product[] = [
+  {
+    name: "Vellon Dispatch",
+    url: "https://dispatch.vellon.ca",
+    line: "The operating platform for modern taxi fleets.",
+    summary:
+      "Taxi dispatch software for fleets of 3 cars to 300. The board, the passenger app and the driver app in one system.",
+    parts: [
+      {
+        who: "For dispatch",
+        name: "The board",
+        body: "Every car and every ride on one screen, with override at any point in the ride.",
+        href: "https://dispatch.vellon.ca/board",
+      },
+      {
+        who: "For riders",
+        name: "The passenger app",
+        body: "Book now or later, pay by card or cash, and watch the car arrive live.",
+        href: "https://dispatch.vellon.ca/passenger-app",
+      },
+      {
+        who: "For drivers",
+        name: "The driver app",
+        body: "Offers with a countdown, directions to the pickup, and a two-tap close-out.",
+        href: "https://dispatch.vellon.ca/driver-app",
+      },
+    ],
+  },
+];
+
+export const dispatchDemoUrl = "https://dispatch.vellon.ca/demo";
+
+/* Every screenshot shown on this site is seeded demonstration data. */
+export const DEMO_CAPTION = "Demonstration data";
+
 export const navLinks = [
+  { label: "Vellon Dispatch", href: "https://dispatch.vellon.ca" },
   { label: "Individuals", href: "/individuals" },
   { label: "Enterprise", href: "/enterprise" },
   { label: "Healthcare", href: "/healthcare" },
   { label: "Government", href: "/government" },
-  /* Products are their own axis, not a fifth practice area — Dispatch is the
-     first of the four nouns in the homepage lede made real. It has its own
-     site (repo `vellon-dispatch-web`); /dispatch here redirects to it. */
-  { label: "Dispatch", href: "https://dispatch.vellon.ca" },
   { label: "Company", href: "/about" },
 ];

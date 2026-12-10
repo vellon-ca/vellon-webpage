@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
+import { dispatchDemoUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -10,42 +11,42 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <section className="relative overflow-hidden pt-36 pb-24 md:pt-48 md:pb-32">
-      <div className="mx-auto max-w-[86rem] px-6 md:px-10">
-        <div className="grid grid-cols-12 gap-x-0 gap-y-14 md:gap-x-10">
-          <div className="col-span-12 md:col-span-5">
-            <p className="label">Contact</p>
-            <h1 className="display mt-6 max-w-[13ch] text-balance text-[clamp(2.3rem,4.6vw,3.8rem)]">
-              Let&rsquo;s build something worth relying on.
-            </h1>
-            <p className="lede mt-8 max-w-[38ch] text-pretty">
-              Tell us who you are and what you&rsquo;re working on. Every message
-              reaches a person.
-            </p>
+    <section className="mx-auto max-w-[77.5rem] px-5 pb-28 pt-32 sm:px-8 md:pb-32 md:pt-40">
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <div>
+          <p className="label">Contact</p>
+          <h1 className="display h-page mt-5 max-w-[13ch] text-balance">
+            Let&rsquo;s build something worth relying on.
+          </h1>
+          <p className="lede mt-7 max-w-[38ch] text-pretty">
+            Tell us who you are and what you&rsquo;re working on. Every message reaches a person.
+          </p>
 
-            <dl className="mt-12 max-w-sm">
-              <div className="flex items-baseline justify-between border-t border-rule py-3">
-                <dt className="label">Email</dt>
-                <dd>
-                  <a
-                    href="mailto:hello@vellon.ca"
-                    className="link-draw text-sm text-fg transition-colors hover:text-brass"
-                  >
-                    hello@vellon.ca
-                  </a>
-                </dd>
-              </div>
-              <div className="flex items-baseline justify-between border-t border-b border-rule py-3">
-                <dt className="label">Based in</dt>
-                <dd className="text-sm text-fg-2">Canada</dd>
-              </div>
-            </dl>
-          </div>
+          <dl className="mt-10 grid max-w-sm gap-2">
+            <div className="rounded-[16px] bg-surface px-5 py-4">
+              <dt className="text-[0.8125rem] text-fg-3">Email</dt>
+              <dd className="mt-1">
+                <a href="mailto:hello@vellon.ca" className="text-[0.9375rem] font-medium hover:text-accent">
+                  hello@vellon.ca
+                </a>
+              </dd>
+            </div>
+            <div className="rounded-[16px] bg-surface px-5 py-4">
+              <dt className="text-[0.8125rem] text-fg-3">Based in</dt>
+              <dd className="mt-1 text-[0.9375rem] font-medium">Canada</dd>
+            </div>
+          </dl>
 
-          <div className="col-span-12 md:col-span-6 md:col-start-7">
-            <ContactForm />
-          </div>
+          <p className="mt-8 max-w-[38ch] text-[0.9375rem] leading-relaxed text-fg-2">
+            Running a taxi company?{" "}
+            <a href={dispatchDemoUrl} className="font-semibold text-accent hover:underline">
+              Book a Vellon Dispatch demo
+            </a>
+            .
+          </p>
         </div>
+
+        <ContactForm />
       </div>
     </section>
   );

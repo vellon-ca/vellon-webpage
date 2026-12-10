@@ -44,7 +44,7 @@ export default async function VerticalPage({
 
       {/* Broadsheet columns — ruled tops, no boxes */}
       <section className="border-t border-rule bg-surface py-20 md:py-28">
-        <div className="mx-auto max-w-[86rem] px-6 md:px-10">
+        <div className="mx-auto max-w-[77.5rem] px-5 sm:px-8">
           <Reveal className="pb-10 md:pb-14">
             <p className="label">What we deliver</p>
           </Reveal>
@@ -53,7 +53,7 @@ export default async function VerticalPage({
             {v.features.map((f, i) => (
               <StaggerItem key={f.title}>
                 <div className="border-t border-rule-2 pt-6">
-                  <span className="numeral text-sm text-brass">
+                  <span className="numeral text-sm text-accent">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <h3 className="display mt-4 text-[1.45rem] leading-tight">
@@ -70,7 +70,7 @@ export default async function VerticalPage({
       </section>
 
       <section className="py-16 md:py-24">
-        <div className="mx-auto max-w-[86rem] px-6 md:px-10">
+        <div className="mx-auto max-w-[77.5rem] px-5 sm:px-8">
           <Reveal>
             <p className="label pb-6">Elsewhere</p>
             <div className="border-t border-rule">
@@ -81,7 +81,7 @@ export default async function VerticalPage({
                   className="index-row group flex items-baseline justify-between gap-6 border-b border-rule px-1 py-5 hover:bg-surface"
                 >
                   <span className="flex items-baseline gap-5">
-                    <span className="numeral text-xs text-fg-3 transition-colors group-hover:text-brass">
+                    <span className="numeral text-xs text-fg-3 transition-colors group-hover:text-accent">
                       {other.index}
                     </span>
                     <span className="display text-[1.3rem]">
@@ -90,7 +90,7 @@ export default async function VerticalPage({
                   </span>
                   <span
                     aria-hidden
-                    className="text-fg-3 transition-all duration-500 group-hover:translate-x-1.5 group-hover:text-brass"
+                    className="text-fg-3 transition-all duration-500 group-hover:translate-x-1.5 group-hover:text-accent"
                   >
                     &rarr;
                   </span>

@@ -1,30 +1,35 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Vellon — machined instrument
-   Neutral dark ground, brass used only on data and drawings, square
-   corners, hairline rules. Colour carries information; it never
-   decorates. Structure comes from an asymmetric grid, as before.
+   Vellon — the company site, in the same family as dispatch.vellon.ca
+   (redesign 2026-12-10): white ground, Inter set tight, rounded tiles,
+   one cobalt accent for what you can act on, black pill buttons.
+   The values match vellon-dispatch-web's (site)/site.css so the two
+   sites read as one company; change them together.
    ------------------------------------------------------------------ */
 
 :root {
   /* Surfaces */
-  --bg: #0f1114;
-  --surface: #16191d;
-  --surface-2: #1b1f24;
+  --bg: #ffffff;
+  --surface: #f4f4f2;
+  --surface-2: #ecece9;
 
   /* Type */
-  --fg: #e2e6e9;
-  --fg-2: #9aa3ab;
-  --fg-3: #79828a;
+  --fg: #0b0b0c;
+  --fg-2: #55555b;
+  --fg-3: #6b6b70;
 
   /* Rules */
-  --rule: rgba(255, 255, 255, 0.1);
-  --rule-2: rgba(255, 255, 255, 0.19);
+  --rule: #ececea;
+  --rule-2: #dcdcd8;
 
-  /* The single signal — data, drawings and state only */
-  --brass: #c4a06a;
-  --brass-dim: #8a6f45;
+  /* The one accent: what you can act on, and nothing else. */
+  --accent: #2450e6;
+  --accent-hover: #1c3fb8;
+
+  /* Dark panels */
+  --ink: #0b0b0c;
+  --ink-2: #b9b9be;
 }
 
 @theme inline {
@@ -36,18 +41,16 @@
   --color-fg-3: var(--fg-3);
   --color-rule: var(--rule);
   --color-rule-2: var(--rule-2);
-  --color-brass: var(--brass);
-  --color-brass-dim: var(--brass-dim);
+  --color-accent: var(--accent);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
 
-  --font-sans: var(--font-archivo);
-  --font-mono: var(--font-plex-mono);
+  --font-sans: var(--font-inter);
 }
 
 /* Default border colour must sit in @layer base. Written unlayered it wins
    over every Tailwind border-* utility regardless of specificity, because
-   unlayered declarations outrank layered ones in the cascade — which
-   silently turned border-brass, border-fg and border-rule-2 back into the
-   default hairline everywhere they were used. */
+   unlayered declarations outrank layered ones in the cascade. */
 @layer base {
   * {
     border-color: var(--rule);
@@ -62,63 +65,123 @@ html {
 body {
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-archivo), system-ui, sans-serif;
-  font-feature-settings: "kern", "liga", "calt";
+  font-family: var(--font-inter), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
 ::selection {
-  background: var(--brass);
-  color: #0f1114;
+  background: var(--accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 /* ---------- Type ---------- */
 
-/* The display face is the grotesk, set tight. No serif anywhere. */
 .display {
-  font-family: var(--font-archivo), system-ui, sans-serif;
-  font-weight: 500;
-  letter-spacing: -0.032em;
-  line-height: 1.03;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
 }
 
-.display-xl {
-  font-size: clamp(2.5rem, 6.2vw, 5.2rem);
+.h-hero {
+  font-size: clamp(2.75rem, 6vw, 4.75rem);
+  line-height: 0.98;
 }
-.display-lg {
-  font-size: clamp(2rem, 4.2vw, 3.4rem);
+.h-page {
+  font-size: clamp(2.5rem, 5.6vw, 4.5rem);
+  line-height: 1;
 }
-.display-md {
-  font-size: clamp(1.4rem, 2.4vw, 2rem);
-  line-height: 1.1;
+.h-section {
+  font-size: clamp(2.125rem, 4.2vw, 3.375rem);
 }
 
-/* Machine-readable metadata: mono, wide, quiet */
+/* Small section label */
 .label {
-  font-family: var(--font-plex-mono), ui-monospace, monospace;
-  font-size: 0.6875rem;
-  font-weight: 400;
-  letter-spacing: 0.14em;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--fg-3);
 }
 
 .lede {
-  font-size: clamp(1rem, 1.25vw, 1.15rem);
-  line-height: 1.65;
+  font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+  line-height: 1.6;
   color: var(--fg-2);
 }
 
-/* Index numerals — mono with tabular figures so columns line up */
-.numeral {
-  font-family: var(--font-plex-mono), ui-monospace, monospace;
-  font-variant-numeric: tabular-nums lining-nums;
-  letter-spacing: 0.1em;
+/* ---------- Buttons: pill; accent, dark, light, outline ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-accent {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-accent:hover {
+  background: var(--accent-hover);
+}
+.btn-dark {
+  background: var(--ink);
+  color: #fff;
+}
+.btn-dark:hover {
+  background: #2a2a2e;
+}
+.btn-light {
+  background: #fff;
+  color: var(--ink);
+}
+.btn-light:hover {
+  background: #ececea;
+}
+.btn-outline {
+  border: 1px solid var(--rule-2);
+  color: var(--fg);
+}
+.btn-outline:hover {
+  border-color: var(--fg);
+}
+.btn-outline-dark {
+  border: 1px solid #3a3a3f;
+  color: #fff;
+}
+.btn-outline-dark:hover {
+  border-color: #fff;
 }
 
-/* ---------- Structure ---------- */
+/* A tile that is a link nudges its arrow on hover. */
+.tile-link .tile-arrow {
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+.tile-link:hover .tile-arrow {
+  transform: translateX(4px);
+  color: var(--accent);
+}
 
 /* Underline that draws in from the left */
 .link-draw {
@@ -141,178 +204,23 @@ body {
   transform: scaleX(1);
 }
 
-/* Index row — the brass rule confirms the row is live */
-.index-row {
-  position: relative;
-  transition: background-color 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-.index-row::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -1px;
-  height: 1px;
+/* Form fields: rounded boxes on the light ground */
+.field {
   width: 100%;
-  background: var(--brass);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-.index-row:hover::after {
-  transform: scaleX(1);
-}
-
-/* Inputs read as fields on a form, not as boxes */
-.field-line {
-  width: 100%;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--rule);
-  padding: 0.6rem 0;
+  background: #fff;
+  border: 1px solid var(--rule-2);
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
   font-size: 0.9375rem;
   color: var(--fg);
   outline: none;
-  transition: border-color 0.3s ease;
+  transition: border-color 0.2s ease;
 }
-.field-line::placeholder {
+.field::placeholder {
   color: var(--fg-3);
 }
-.field-line:focus {
-  border-bottom-color: var(--brass);
-}
-
-/* Scrub track — a hairline rule that fills brass as the film plays.
-   The fill is driven by --p rather than the element's background, because
-   Firefox paints ::-moz-range-track over it and the fill would vanish. */
-.tp-seek {
-  display: block;
-  /* Tall enough to be hit with a thumb; the track stays a hairline. */
-  height: 22px;
-  padding: 0;
-  margin: 0;
-  cursor: pointer;
-  appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  background: transparent;
-  touch-action: none;
-  --p: 0%;
-}
-.tp-seek::-webkit-slider-runnable-track {
-  height: 3px;
-  background: linear-gradient(
-    to right,
-    var(--brass) var(--p),
-    var(--rule-2) var(--p)
-  );
-}
-.tp-seek::-moz-range-track {
-  height: 3px;
-  background: linear-gradient(
-    to right,
-    var(--brass) var(--p),
-    var(--rule-2) var(--p)
-  );
-}
-.tp-seek::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 9px;
-  height: 9px;
-  margin-top: -4px;
-  background: var(--brass);
-  border: 0;
-  border-radius: 0;
-}
-.tp-seek::-moz-range-thumb {
-  width: 9px;
-  height: 9px;
-  background: var(--brass);
-  border: 0;
-  border-radius: 0;
-}
-.tp-seek:focus-visible {
-  outline: 2px solid var(--brass);
-  outline-offset: 3px;
-}
-
-/* Film player in full screen. The UA sizes the wrapper to the screen, so
-   the video has to be told to fit inside it — left alone it keeps its
-   intrinsic height and pins to the top with the transport stranded below.
-   :fullscreen and :-webkit-full-screen can't share a selector list: a
-   browser that doesn't know one of them drops the whole rule. */
-.film-player:fullscreen {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  background: #000;
-}
-.film-player:fullscreen video {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.film-player:-webkit-full-screen {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  background: #000;
-}
-.film-player:-webkit-full-screen video {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.film-player:focus {
-  outline: none;
-}
-
-/* Tick strip — a small instrument detail, used sparingly */
-.ticks {
-  display: flex;
-  gap: 3px;
-  align-items: flex-end;
-  height: 14px;
-}
-.ticks i {
-  width: 1px;
-  height: 5px;
-  background: var(--fg-3);
-  display: block;
-}
-.ticks i:nth-child(5n + 1) {
-  height: 13px;
-  background: var(--fg-2);
-}
-
-/* ---------- Scrollbar ----------
-   Chromium 121+ lets scrollbar-width/color win over ::-webkit-scrollbar,
-   so the standard properties are scoped to Firefox and Chromium keeps
-   the webkit rules. */
-@supports (-moz-appearance: none) {
-  html {
-    scrollbar-width: thin;
-    scrollbar-color: #343b42 var(--bg);
-  }
-}
-
-::-webkit-scrollbar {
-  width: 11px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg);
-}
-::-webkit-scrollbar-thumb {
-  background: #2b3138;
-  border: 3px solid var(--bg);
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #3a424a;
+.field:focus {
+  border-color: var(--accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -325,4 +233,35 @@ body {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ---------- Practice-area pages (the earlier editorial layout, kept in
+   the new colours at Victor's request, 2026-12-10) ---------- */
+
+/* Index numerals: tabular figures so the odometer roll can't shift layout */
+.numeral {
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+
+/* Index row: the accent rule draws in under the row on hover */
+.index-row {
+  position: relative;
+  transition: background-color 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.index-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 1px;
+  width: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.index-row:hover::after {
+  transform: scaleX(1);
 }
