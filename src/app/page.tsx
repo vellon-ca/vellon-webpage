@@ -1,9 +1,9 @@
+import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
-import { VerticalsIndex } from "@/components/home/VerticalsIndex";
+import { Products } from "@/components/home/Products";
+import { PracticeAreas } from "@/components/home/PracticeAreas";
 import { Mission } from "@/components/home/Mission";
 import { Values } from "@/components/home/Values";
-import { Ambitions } from "@/components/home/Ambitions";
-import type { Metadata } from "next";
 import { CTA } from "@/components/CTA";
 
 /* Canonical per page, never in the root layout: a layout's canonical is
@@ -16,10 +16,10 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <VerticalsIndex />
+      <Products />
+      <PracticeAreas />
       <Mission />
       <Values />
-      <Ambitions />
       <CTA />
     </>
   );

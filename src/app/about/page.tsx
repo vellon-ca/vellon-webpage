@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { Values } from "@/components/home/Values";
 import { CTA } from "@/components/CTA";
-import { facts } from "@/lib/site";
+import { facts, products } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Vellon builds operational software for the organisations that keep things moving — from individuals to enterprises, healthcare systems and government.",
+    "Vellon builds operational software for the organisations that keep things moving. Its first product is Vellon Dispatch, taxi dispatch software for fleets.",
   alternates: { canonical: "/about" },
 };
 
@@ -30,94 +30,77 @@ const beliefs = [
 ];
 
 export default function AboutPage() {
+  const dispatch = products[0];
   return (
     <>
-      <section className="relative overflow-hidden pt-36 pb-14 md:pt-48 md:pb-20">
-        <div className="mx-auto max-w-[86rem] px-6 md:px-10">
-          <Reveal>
-            <p className="label">Company</p>
-            <h1 className="display display-xl mt-6 max-w-[13ch] text-balance">
-              A company built to be depended on.
-            </h1>
-          </Reveal>
+      <section className="mx-auto max-w-[77.5rem] px-5 pt-32 sm:px-8 md:pt-40">
+        <Reveal>
+          <p className="label">Company</p>
+          <h1 className="display h-page mt-5 max-w-[14ch] text-balance">A company built to be depended on.</h1>
+        </Reveal>
 
-          <div className="mt-12 h-px w-full bg-rule md:mt-16" />
-
-          <Reveal delay={0.1} className="grid grid-cols-12 gap-y-8 pt-8">
-            <p className="lede col-span-12 max-w-[56ch] text-pretty md:col-span-6 md:col-start-4">
-              Vellon builds the software that turns complex operations into
-              simple, intelligent systems. We build AI-native software for the
-              people and organisations doing the work that matters — from
-              everyday tools to the systems that run entire institutions.
+        <Reveal delay={0.1} className="mt-12 grid gap-8 md:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] md:gap-12">
+          <div>
+            <p className="lede max-w-[56ch] text-pretty">
+              Vellon builds the software that turns complex operations into simple, intelligent
+              systems. We build AI-native software for the people and organisations doing the work
+              that matters, from everyday tools to the systems that run entire institutions.
             </p>
-            <dl className="col-span-12 md:col-span-2 md:col-start-11">
-              {facts.map((f) => (
-                <div
-                  key={f.term}
-                  className="border-t border-rule py-2.5 first:border-t-0 md:first:border-t"
-                >
-                  <dt className="label">{f.term}</dt>
-                  <dd className="mt-1 text-[0.8125rem] text-fg-2">
-                    {f.detail}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
-        </div>
-      </section>
-
-      <section
-        id="mission"
-        className="relative overflow-hidden border-y border-rule bg-surface py-20 md:py-28"
-      >
-        <div className="mx-auto max-w-[86rem] px-6 md:px-10">
-          <div className="grid grid-cols-12 gap-x-0 gap-y-12 md:gap-x-10">
-            <Reveal className="col-span-12 md:col-span-6">
-              <p className="label !text-brass">Mission</p>
-              <p className="display mt-6 max-w-[20ch] text-[clamp(1.4rem,2.5vw,2.15rem)] leading-[1.24]">
-                To build technology the world can rely on — across every sector,
-                every border, and every generation.
-              </p>
-            </Reveal>
-            <Reveal delay={0.1} className="col-span-12 md:col-span-5 md:col-start-8">
-              <p className="label !text-brass">Vision</p>
-              <p className="display mt-6 max-w-[20ch] text-[clamp(1.4rem,2.5vw,2.15rem)] leading-[1.24]">
-                A future where Vellon is woven into how the world operates — not
-                just used, but depended upon.
-              </p>
-            </Reveal>
+            <p className="lede mt-5 max-w-[56ch] text-pretty">
+              Our first product is{" "}
+              <a href={dispatch.url} className="font-semibold text-fg underline decoration-rule-2 underline-offset-4 hover:text-accent">
+                {dispatch.name}
+              </a>
+              , taxi dispatch software for fleets: the board, the passenger app and the driver app in
+              one system.
+            </p>
           </div>
+          <dl className="grid content-start gap-2">
+            {facts.map((f) => (
+              <div key={f.term} className="rounded-[16px] bg-surface px-5 py-4">
+                <dt className="text-[0.8125rem] text-fg-3">{f.term}</dt>
+                <dd className="mt-1 text-[0.9375rem] font-medium">{f.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+      </section>
+
+      <section id="mission" className="mx-auto max-w-[77.5rem] scroll-mt-24 px-5 pt-24 sm:px-8 md:pt-28">
+        <div className="grid gap-4 md:grid-cols-2">
+          <Reveal className="rounded-[28px] bg-ink p-8 text-white sm:p-12">
+            <p className="label !text-ink-2">Mission</p>
+            <p className="mt-5 text-[clamp(1.375rem,2.4vw,2rem)] font-semibold leading-[1.24] tracking-[-0.02em] text-pretty">
+              To build technology the world can rely on, across every sector, every border, and
+              every generation.
+            </p>
+          </Reveal>
+          <Reveal delay={0.08} className="rounded-[28px] bg-surface p-8 sm:p-12">
+            <p className="label">Vision</p>
+            <p className="mt-5 text-[clamp(1.375rem,2.4vw,2rem)] font-semibold leading-[1.24] tracking-[-0.02em] text-pretty">
+              A future where Vellon is woven into how the world operates: not just used, but
+              depended upon.
+            </p>
+          </Reveal>
         </div>
       </section>
 
-      <section className="py-20 md:py-28">
-        <div className="mx-auto max-w-[86rem] px-6 md:px-10">
-          <Reveal className="grid grid-cols-12 gap-y-5 pb-10 md:pb-14">
-            <p className="label col-span-12 md:col-span-3">What we believe</p>
-            <h2 className="display display-lg col-span-12 max-w-[18ch] md:col-span-7 md:col-start-4">
-              The world is at an inflection point.
-            </h2>
-          </Reveal>
-
-          <Stagger className="border-t border-rule">
-            {beliefs.map((b) => (
-              <StaggerItem key={b.index}>
-                <div className="grid grid-cols-12 gap-x-6 gap-y-3 border-b border-rule py-8 md:py-11">
-                  <span className="numeral col-span-2 text-sm text-brass md:col-span-1">
-                    {b.index}
-                  </span>
-                  <h3 className="display col-span-10 max-w-[18ch] text-[clamp(1.2rem,1.9vw,1.7rem)] leading-tight md:col-span-4">
-                    {b.title}
-                  </h3>
-                  <p className="col-span-12 col-start-1 max-w-[54ch] text-pretty text-[0.9375rem] leading-relaxed text-fg-2 md:col-span-6 md:col-start-6">
-                    {b.body}
-                  </p>
-                </div>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </div>
+      <section className="mx-auto max-w-[77.5rem] px-5 pt-28 sm:px-8 md:pt-32">
+        <Reveal>
+          <p className="label">What we believe</p>
+          <h2 className="display h-section mt-4 max-w-[18ch] text-balance">The world is at an inflection point.</h2>
+        </Reveal>
+        <Stagger className="mt-12 grid gap-4 md:grid-cols-3">
+          {beliefs.map((b) => (
+            <StaggerItem key={b.index} className="h-full">
+              <div className="h-full rounded-[22px] border border-rule p-7">
+                <span className="text-[0.8125rem] font-semibold text-accent">{b.index}</span>
+                <h3 className="display mt-3 text-[1.375rem] leading-tight tracking-[-0.02em]">{b.title}</h3>
+                <p className="mt-3 text-[0.9375rem] leading-relaxed text-fg-2">{b.body}</p>
+              </div>
+            </StaggerItem>
+          ))}
+        </Stagger>
       </section>
 
       <Values />
