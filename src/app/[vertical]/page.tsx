@@ -42,50 +42,69 @@ export default async function VerticalPage({
     <>
       <VerticalHero vertical={v} />
 
-      <section className="mx-auto max-w-[77.5rem] px-5 pt-20 sm:px-8 md:pt-24">
-        <Reveal>
-          <p className="label">What we deliver</p>
-        </Reveal>
-        <Stagger className="mt-8 grid gap-4 md:grid-cols-3">
-          {v.features.map((f, i) => (
-            <StaggerItem key={f.title} className="h-full">
-              <div className="h-full rounded-[22px] bg-surface p-7">
-                <span className="text-[0.8125rem] font-semibold text-accent">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h2 className="display mt-3 text-[1.375rem] tracking-[-0.02em]">{f.title}</h2>
-                <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-fg-2">{f.body}</p>
-              </div>
-            </StaggerItem>
-          ))}
-        </Stagger>
+      {/* Broadsheet columns — ruled tops, no boxes */}
+      <section className="border-t border-rule bg-surface py-20 md:py-28">
+        <div className="mx-auto max-w-[77.5rem] px-5 sm:px-8">
+          <Reveal className="pb-10 md:pb-14">
+            <p className="label">What we deliver</p>
+          </Reveal>
+
+          <Stagger className="grid gap-x-10 gap-y-12 md:grid-cols-3">
+            {v.features.map((f, i) => (
+              <StaggerItem key={f.title}>
+                <div className="border-t border-rule-2 pt-6">
+                  <span className="numeral text-sm text-accent">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="display mt-4 text-[1.45rem] leading-tight">
+                    {f.title}
+                  </h3>
+                  <p className="mt-3 max-w-[38ch] text-pretty text-[0.9375rem] leading-relaxed text-fg-2">
+                    {f.body}
+                  </p>
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </div>
       </section>
 
-      <section className="mx-auto max-w-[77.5rem] px-5 pt-20 sm:px-8 md:pt-24">
-        <Reveal>
-          <p className="label">Other practice areas</p>
-        </Reveal>
-        <Stagger className="mt-8 grid gap-4 md:grid-cols-3">
-          {others.map((other) => (
-            <StaggerItem key={other.slug} className="h-full">
-              <Link
-                href={`/${other.slug}`}
-                className="tile-link flex h-full flex-col gap-2.5 rounded-[22px] border border-rule p-7 transition-colors hover:border-rule-2 hover:bg-surface"
-              >
-                <span className="text-[0.8125rem] font-semibold text-accent">{other.index}</span>
-                <span className="display text-[1.25rem] tracking-[-0.02em]">Vellon for {other.name}</span>
-                <span className="text-[0.9375rem] leading-relaxed text-fg-2">{other.blurb}</span>
-                <span aria-hidden className="tile-arrow mt-auto pt-2 text-lg text-fg-3">
-                  &rarr;
-                </span>
-              </Link>
-            </StaggerItem>
-          ))}
-        </Stagger>
+      <section className="py-16 md:py-24">
+        <div className="mx-auto max-w-[77.5rem] px-5 sm:px-8">
+          <Reveal>
+            <p className="label pb-6">Elsewhere</p>
+            <div className="border-t border-rule">
+              {others.map((other) => (
+                <Link
+                  key={other.slug}
+                  href={`/${other.slug}`}
+                  className="index-row group flex items-baseline justify-between gap-6 border-b border-rule px-1 py-5 hover:bg-surface"
+                >
+                  <span className="flex items-baseline gap-5">
+                    <span className="numeral text-xs text-fg-3 transition-colors group-hover:text-accent">
+                      {other.index}
+                    </span>
+                    <span className="display text-[1.3rem]">
+                      Vellon for {other.name}
+                    </span>
+                  </span>
+                  <span
+                    aria-hidden
+                    className="text-fg-3 transition-all duration-500 group-hover:translate-x-1.5 group-hover:text-accent"
+                  >
+                    &rarr;
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </Reveal>
+        </div>
       </section>
 
       <CTA
-        title={`Bring Vellon to ${v.slug === "individuals" ? "your day" : "your organisation"}.`}
+        title={`Bring Vellon to ${
+          v.slug === "individuals" ? "your day" : "your organisation"
+        }.`}
         body={v.blurb}
       />
     </>

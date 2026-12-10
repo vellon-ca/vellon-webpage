@@ -234,3 +234,34 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Practice-area pages (the earlier editorial layout, kept in
+   the new colours at Victor's request, 2026-12-10) ---------- */
+
+/* Index numerals: tabular figures so the odometer roll can't shift layout */
+.numeral {
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+
+/* Index row: the accent rule draws in under the row on hover */
+.index-row {
+  position: relative;
+  transition: background-color 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.index-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 1px;
+  width: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.index-row:hover::after {
+  transform: scaleX(1);
+}
